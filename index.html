@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拍卖主持考试知识考点图</title>
+  <style>
+    :root {
+      --navy: #102a43;
+      --blue: #1f5f8b;
+      --sky: #e8f3f8;
+      --gold: #d5a021;
+      --gold-light: #fff7dd;
+      --ink: #263746;
+      --muted: #667b8d;
+      --paper: #f5f8fa;
+      --white: #fff;
+      --line: #dbe6ec;
+      --danger: #a44a4a;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, #dceef5 0, transparent 28rem),
+        radial-gradient(circle at 100% 100%, #fff0bd 0, transparent 26rem),
+        var(--paper);
+      font-family: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      line-height: 1.55;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 32px));
+      margin: 32px auto;
+      overflow: hidden;
+      background: rgba(255, 255, 255, .95);
+      border: 1px solid rgba(16, 42, 67, .08);
+      border-radius: 24px;
+      box-shadow: 0 24px 70px rgba(16, 42, 67, .12);
+    }
+
+    header {
+      position: relative;
+      padding: 40px 40px 34px;
+      color: var(--white);
+      background: linear-gradient(120deg, #0c263d, var(--navy) 55%, #1c587d);
+      text-align: center;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      bottom: -95px;
+      width: 260px;
+      height: 260px;
+      border: 35px solid rgba(213, 160, 33, .15);
+      border-radius: 50%;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: #f3ce6d;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .22em;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.2;
+      letter-spacing: .06em;
+    }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: #cfe1ec;
+      font-size: 16px;
+    }
+
+    .content { padding: 34px; }
+
+    .core {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 26px;
+      align-items: center;
+      margin-bottom: 26px;
+      padding: 24px 28px;
+      border: 1px solid #ecdcae;
+      border-radius: 18px;
+      background: linear-gradient(100deg, var(--gold-light), #fffdf7);
+    }
+
+    .gavel {
+      display: grid;
+      width: 118px;
+      height: 118px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--navy);
+      box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .08);
+      font-size: 58px;
+    }
+
+    .core h2 {
+      margin: 0 0 9px;
+      color: var(--navy);
+      font-size: 25px;
+    }
+
+    .core-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .core-points span {
+      padding: 6px 13px;
+      color: var(--navy);
+      background: var(--white);
+      border: 1px solid #ecdcae;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      min-height: 250px;
+      padding: 24px;
+      overflow: hidden;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(16, 42, 67, .06);
+    }
+
+    .card::before {
+      content: attr(data-step);
+      position: absolute;
+      top: 13px;
+      right: 18px;
+      color: #e9f0f4;
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .card h3 {
+      position: relative;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin: 0 0 15px;
+      color: var(--navy);
+      font-size: 20px;
+    }
+
+    .icon {
+      display: inline-grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      color: var(--white);
+      background: var(--blue);
+      border-radius: 10px;
+      font-size: 19px;
+    }
+
+    ul {
+      position: relative;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      margin: 8px 0;
+      padding-left: 18px;
+    }
+
+    li::before {
+      content: "";
+      position: absolute;
+      left: 2px;
+      width: 6px;
+      height: 6px;
+      margin-top: .62em;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .quote {
+      margin-top: 14px;
+      padding: 10px 12px;
+      color: var(--blue);
+      background: var(--sky);
+      border-left: 3px solid var(--blue);
+      border-radius: 4px 8px 8px 4px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .warning h3 { color: var(--danger); }
+    .warning .icon { background: var(--danger); }
+
+    .formula {
+      margin: 26px 0 0;
+      padding: 20px 24px;
+      color: var(--white);
+      background: linear-gradient(105deg, var(--navy), #153e5d);
+      border-radius: 16px;
+      text-align: center;
+    }
+
+    .formula small {
+      display: block;
+      margin-bottom: 7px;
+      color: #9fc2d6;
+      letter-spacing: .16em;
+    }
+
+    .formula strong {
+      color: #f3ce6d;
+      font-size: clamp(18px, 3vw, 27px);
+      letter-spacing: .08em;
+    }
+
+    footer {
+      padding: 0 34px 28px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+      }
+      header { padding: 34px 20px 28px; }
+      .content { padding: 20px; }
+      .core {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        padding: 22px;
+        text-align: center;
+      }
+      .gavel { width: 96px; height: 96px; font-size: 48px; }
+      .core-points { justify-content: center; }
+      .grid { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      footer { padding: 0 20px 22px; }
+    }
+
+    @media print {
+      body { background: var(--white); }
+      .page {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .card { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <p class="eyebrow">AUCTIONEER EXAM</p>
+      <h1>拍卖主持考试知识考点</h1>
+      <p class="subtitle">流程规范 · 报价准确 · 反应迅速 · 控场稳健</p>
+    </header>
+
+    <section class="content">
+      <div class="core">
+        <div class="gavel" aria-hidden="true">🔨</div>
+        <div>
+          <h2>考试核心能力</h2>
+          <div class="core-points">
+            <span>程序合规</span>
+            <span>报价准确</span>
+            <span>节奏稳定</span>
+            <span>语言规范</span>
+            <span>现场控制</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-step="01">
+          <h3><span class="icon">▶</span>主持流程</h3>
+          <ul>
+            <li>宣布拍卖开始，介绍拍卖标的</li>
+            <li>宣布起拍价及加价幅度</li>
+            <li>确认价格、号牌与有效报价</li>
+            <li>三次报价确认，落槌成交</li>
+            <li>宣布买受人或未成交结果</li>
+          </ul>
+        </article>
+
+        <article class="card" data-step="02">
+          <h3><span class="icon">¥</span>数字与报价</h3>
+          <ul>
+            <li>金额的万、千、百单位准确</li>
+            <li>固定幅度加价，计算无误</li>
+            <li>价格与竞买号牌同步确认</li>
+            <li>相近数字听辨清楚</li>
+          </ul>
+          <div class="quote">示例：86万5千元，17号应价</div>
+        </article>
+
+        <article class="card" data-step="03">
+          <h3><span class="icon">⚡</span>快速反应</h3>
+          <ul>
+            <li>随机金额一秒内规范复述</li>
+            <li>连续加价链快速口算</li>
+            <li>价格与号牌绑定训练</li>
+            <li>改口、跳价及时复核确认</li>
+          </ul>
+          <div class="quote">不确定时：“请确认，您的报价是××吗？”</div>
+        </article>
+
+        <article class="card" data-step="04">
+          <h3><span class="icon">🎙</span>规范话术</h3>
+          <ul>
+            <li>“现在报价××元”</li>
+            <li>“××号应价”</li>
+            <li>“××元第一次、第二次……”</li>
+            <li>“××元第三次，成交！”</li>
+          </ul>
+          <div class="quote">声音清楚、停顿合理、重音明确</div>
+        </article>
+
+        <article class="card warning" data-step="05">
+          <h3><span class="icon">!</span>常见失分点</h3>
+          <ul>
+            <li>错报、漏报或金额单位错位</li>
+            <li>竞买号牌识别错误</li>
+            <li>三次确认程序不完整</li>
+            <li>语速过快、表达含糊</li>
+            <li>未充分确认即落槌</li>
+          </ul>
+        </article>
+
+        <article class="card" data-step="06">
+          <h3><span class="icon">✓</span>每日练习</h3>
+          <ul>
+            <li>5分钟：随机数字口播转换</li>
+            <li>5分钟：固定话术与三次确认</li>
+            <li>5分钟：价格＋号牌闪答</li>
+            <li>5分钟：完整模拟并录音复盘</li>
+          </ul>
+          <div class="quote">先求准确，再逐步提高速度</div>
+        </article>
+      </div>
+
+      <div class="formula">
+        <small>主持五字诀</small>
+        <strong>听得准　｜　算得快　｜　报得清　｜　认得对　｜　槌落稳</strong>
+      </div>
+    </section>
+
+    <footer>提示：具体考试程序和评分标准，请以当期考试大纲及考务通知为准。</footer>
+  </main>
+</body>
+</html>
